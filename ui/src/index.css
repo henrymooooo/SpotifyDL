@@ -1,0 +1,144 @@
+@layer base, reset, astryx-base, astryx-theme, utilities;
+
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Nord palette shared by Tailwind utilities and Astryx components. */
+@theme {
+  --color-neutral-950: #242933;
+  --color-neutral-900: #2e3440;
+  --color-neutral-800: #3b4252;
+  --color-neutral-700: #434c5e;
+  --color-neutral-600: #4c566a;
+  --color-neutral-500: #98a8bf;
+  --color-neutral-400: #b2bfd3;
+  --color-neutral-300: #d8dee9;
+  --color-neutral-200: #e5e9f0;
+  --color-neutral-100: #eceff4;
+  --color-white: #eceff4;
+  --color-frost: #88c0d0;
+  --color-sky-300: #a8d6df;
+  --color-sky-400: #88c0d0;
+  --color-sky-500: #81a1c1;
+  --color-blue-400: #88c0d0;
+  --color-blue-500: #81a1c1;
+  --color-blue-600: #5e81ac;
+  --color-cyan-400: #8fbcbb;
+  --color-cyan-500: #88c0d0;
+  --color-emerald-300: #b6d1a4;
+  --color-emerald-400: #a3be8c;
+  --color-emerald-500: #8fbcbb;
+  --color-emerald-600: #50777c;
+  --color-emerald-800: #456065;
+  --color-emerald-950: #2d4147;
+  --color-green-300: #b6d1a4;
+  --color-green-500: #a3be8c;
+  --color-green-950: #33433e;
+  --color-amber-300: #ebcb8b;
+  --color-amber-400: #ebcb8b;
+  --color-amber-500: #ebcb8b;
+  --color-amber-600: #d08770;
+  --color-amber-800: #796447;
+  --color-amber-950: #453e3b;
+  --color-orange-400: #d08770;
+  --color-orange-500: #d08770;
+  --color-red-300: #efafb3;
+  --color-red-400: #e3939b;
+  --color-red-500: #db808b;
+  --color-red-600: #bf616a;
+  --color-red-950: #482f3b;
+  --color-rose-400: #e3939b;
+  --color-rose-500: #bf616a;
+  --color-rose-950: #482f3b;
+  --color-violet-400: #c8a7c4;
+  --color-violet-500: #b48ead;
+  --color-purple-500: #b48ead;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-neutral-900);
+  accent-color: var(--color-frost);
+}
+
+[data-astryx-theme="neutral"] {
+  --color-background-body: var(--color-neutral-950);
+  --color-background-surface: var(--color-neutral-900);
+  --color-background-card: var(--color-neutral-800);
+  --color-background-popover: var(--color-neutral-800);
+  --color-background-muted: var(--color-neutral-900);
+  --color-neutral: #81a1c12b;
+  --color-background-gray: var(--color-neutral-900);
+  --color-text-gray: var(--color-neutral-200);
+  --color-icon-gray: var(--color-neutral-300);
+  --color-border-gray: var(--color-neutral-600);
+  --shadow-low: 0 2px 5px #1b202b30;
+  --shadow-med: 0 4px 12px #1b202b40;
+  --shadow-high: 0 10px 24px #1b202b66;
+  --shadow-inset-hover: inset 0 0 0 2px #88c0d04d;
+  --shadow-inset-selected: inset 0 0 0 2px var(--color-frost);
+  --color-border: #4c566a;
+  --color-border-emphasized: #74869e;
+  --color-shadow: #1b202b40;
+  --color-overlay: #1b202bbf;
+  --color-overlay-hover: #88c0d017;
+  --color-overlay-pressed: #88c0d029;
+  --color-text-primary: var(--color-neutral-100);
+  --color-text-secondary: var(--color-neutral-300);
+  --color-text-disabled: var(--color-neutral-500);
+  --color-icon-primary: var(--color-neutral-200);
+  --color-icon-secondary: var(--color-neutral-400);
+  --color-icon-disabled: var(--color-neutral-500);
+  --color-accent: var(--color-frost);
+  --color-text-accent: var(--color-frost);
+  --color-icon-accent: var(--color-frost);
+  --color-accent-muted: #88c0d024;
+  --color-on-accent: var(--color-neutral-950);
+  --color-on-success: var(--color-neutral-950);
+  --color-on-warning: var(--color-neutral-950);
+  --color-on-error: var(--color-neutral-950);
+  --color-success: var(--color-emerald-400);
+  --color-warning: var(--color-amber-400);
+  --color-error: var(--color-red-400);
+  --color-success-muted: #a3be8c26;
+  --color-warning-muted: #ebcb8b26;
+  --color-error-muted: #bf616a33;
+  --astryx-theme-neutral-color-status-fill-accent: var(--color-frost);
+  --astryx-theme-neutral-color-status-fill-success: var(--color-success);
+  --astryx-theme-neutral-color-status-fill-warning: var(--color-warning);
+  --astryx-theme-neutral-color-status-fill-error: var(--color-error);
+  --astryx-theme-neutral-color-status-muted-accent: var(--color-accent-muted);
+}
+
+::selection {
+  color: var(--color-neutral-950);
+  background: var(--color-frost);
+}
+
+.queue-progress {
+  appearance: none;
+  border: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-neutral-600);
+}
+.queue-progress::-webkit-progress-bar { background: transparent; }
+.queue-progress::-webkit-progress-value { background: var(--color-frost); }
+.queue-progress::-moz-progress-bar { background: var(--color-frost); }
+
+/* The desktop shell places native caption buttons over the end of this row. */
+.desktop nav[aria-label="SpotifyDL Main Navigation"] {
+  app-region: drag;
+  -webkit-app-region: drag;
+  padding-right: 144px;
+  user-select: none;
+}
+
+.desktop nav[aria-label="SpotifyDL Main Navigation"] :is(button, a, input, select) {
+  app-region: no-drag;
+  -webkit-app-region: no-drag;
+}
